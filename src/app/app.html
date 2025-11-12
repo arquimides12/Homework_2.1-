@@ -1,0 +1,105 @@
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container-fluid justify-content-between">
+    <h4 class="text-white mb-0">
+      <i class="bi bi-laptop me-2"></i> Task 2: Implementation with NG-Bootstrap
+    </h4>
+    <button class="btn btn-light btn-sm" (click)="showAlert = !showAlert">
+      <i class="bi bi-arrows-angle-expand me-1"></i>
+      {{ showAlert ? 'Hide Content' : 'Show Content' }}
+    </button>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container my-5" *ngIf="showAlert">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+
+      <div class="card shadow border-0 mb-4">
+        <div class="card-body text-center">
+          <h2 class="card-title text-primary mb-3">
+            <i class="bi bi-gear-fill me-2"></i> NG-Bootstrap Component Implementation
+          </h2>
+          <p class="card-text text-muted">
+            Practical demonstration of a dynamic component using NG-Bootstrap with an improved visual interface.
+          </p>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+          <h4 class="card-title text-success mb-3">
+            <i class="bi bi-check-circle-fill me-2"></i> Demonstrated Component: Alert
+          </h4>
+
+          <!-- Dynamic Alert -->
+          <ngb-alert
+            type="success"
+            [dismissible]="true"
+            (closed)="showAlert = false"
+            *ngIf="showAlert"
+            class="d-flex align-items-center mb-3"
+          >
+            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+            <strong>Implementation Successful!</strong>
+            <span class="ms-2">Dynamic value:
+              <strong class="text-dark">{{ alertMessage }}</strong>
+            </span>
+          </ngb-alert>
+
+          <!-- Alternative message -->
+          <ngb-alert type="secondary" *ngIf="!showAlert" class="text-center">
+            The alert has been closed.
+            <button class="btn btn-sm btn-outline-primary ms-2" (click)="showAlert = true">
+              Show Again
+            </button>
+          </ngb-alert>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Basic Form -->
+<div class="container my-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body text-center">
+      <h5 class="text-primary mb-3">
+        <i class="bi bi-person-circle me-2"></i> Name Registration
+      </h5>
+
+      <form (ngSubmit)="saveName()" class="d-flex flex-column align-items-center">
+        <div class="mb-3 w-50">
+          <input
+            type="text"
+            class="form-control text-center"
+            placeholder="Enter your full name"
+            [(ngModel)]="fullName"
+            name="fullName"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-save me-2"></i>Save Name
+        </button>
+      </form>
+
+      <div *ngIf="savedName" class="alert alert-info mt-4 w-50 mx-auto">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        Entered name: <strong>{{ savedName }}</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>
+
+<!-- Footer -->
+<footer class="text-center text-muted py-3 border-top mt-5">
+  <small>© 2025 | Developed by <b>Anderson Arqu Campos Alvarado</b> | NG-Bootstrap Task 2</small>
+</footer>
